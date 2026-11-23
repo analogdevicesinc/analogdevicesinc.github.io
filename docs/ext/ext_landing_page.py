@@ -187,6 +187,12 @@ def builder_inited(app):
         app.add_js_file("custom.umd.js", priority=500, loading_method="async")
         app.add_css_file("custom.min.css")
 
+def strip_view_all_icon(app, doctree, fromdocname):
+    for node in doctree.findall(nodes.reference):
+        if 'view-all' in node['classes'] and 'icon' in node['classes']:
+            node['classes'].remove('icon')
+
+
 def setup(app):
     app.add_config_value('landing_data_dir', '_data', 'env')
 
@@ -196,6 +202,7 @@ def setup(app):
     app.add_directive('section', directive_section)
 
     app.connect("builder-inited", builder_inited)
+    app.connect("doctree-resolved", strip_view_all_icon, priority=900)
 
     return {
         "parallel_read_safe": True,
