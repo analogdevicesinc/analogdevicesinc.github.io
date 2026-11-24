@@ -75,8 +75,10 @@ def repositories_html(repotoc):
     for key, value in repos:
         category = value['category']
         icon = ICONS[CATEGORY_ICON.get(category, 'flow')]
+        link = (escape(value['url_doc'], quote=True) if value.get('proprietary')
+                else href(key + '/'))
         cards.append(
-            f'<a class="entry" href="{href(key + "/")}" data-category="{escape(category)}">'
+            f'<a class="entry" href="{link}" data-category="{escape(category)}">'
             f'<span><span class="head"><span class="icon" data-category="{escape(category)}" '
             f'aria-hidden="true"><svg class="no-background" viewBox="0 0 24 24" '
             f'width="24" height="24" fill="currentColor">{icon}</svg></span>'
