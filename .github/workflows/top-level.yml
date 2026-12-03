@@ -25,7 +25,7 @@ jobs:
         path: doctools
     - uses: actions/checkout@v4
       with:
-        ref: gh-pages
+        ref: gh-pages-static
         path: published
         sparse-checkout: |
           documentation
