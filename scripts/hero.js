@@ -16,7 +16,6 @@ const glyphs = '█▓▒░<>/{}[]=+*#01'
 
 export class Hero {
   constructor (app) {
-    this.app = app
     this.$ = {}
     this.cleanup = []
 
@@ -60,7 +59,6 @@ export class Hero {
       return false
 
     this.$.container = container
-    this.$.headline = panel.querySelector(".hero-headline")
     this.$.word = panel.querySelector(".hero-word")
     this.$.canvas = panel.querySelector("canvas#hero-pixels")
     if (!this.$.canvas)
@@ -114,26 +112,15 @@ export class Hero {
 
   init_background () {
     const canvas = this.$.canvas
-    const container = this.$.container
-    if (!canvas || !container) return
+    if (!canvas) return
 
     const ctx = canvas.getContext("2d", { alpha: true })
     const reduced_motion = window.matchMedia("(prefers-reduced-motion: reduce)")
     const palette = ["#627eea", "#6e8ef2", "#64a9ee", "#62c5dd", "#8bd7cf", "#c1b4ef"]
 
-    const ripples = []
-    const ripple_limit = 14
-    const ripple_speed = 250
-    const ripple_decay = 1.9
-    const ripple_width = 150
-    const tap_strength = 1.15
-    const ambient_strength = [0.18, 0.4]
-    const ambient_interval = [6.0, 10.0]
-
     let width = 0
     let height = 0
     let animation_frame
-    let next_ambient = 0
 
     const clamp = (value, min = 0, max = 1) => Math.min(max, Math.max(min, value))
     const mix = (a, b, amount) => a + (b - a) * amount
@@ -164,30 +151,6 @@ export class Hero {
       const max_size = cell - gap
       const min_size = Math.max(1, cell * 0.16)
 
-      // Drop a faint impulse somewhere in the field every so often.
-      if (time >= next_ambient) {
-        const first_run = next_ambient === 0
-        next_ambient = time + mix(ambient_interval[0], ambient_interval[1], Math.random())
-
-        if (!first_run) {
-          add_ripple(
-            width * mix(0.18, 1, Math.random()),
-            height * Math.random(),
-            mix(ambient_strength[0], ambient_strength[1], Math.random()),
-            time,
-          )
-        }
-      }
-
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const ripple = ripples[i]
-        const age = Math.max(0, time - ripple.time)
-        ripple.amplitude = ripple.strength * Math.exp(-age * ripple_decay)
-        ripple.radius = age * ripple_speed
-
-        if (ripple.amplitude < 0.02) ripples.splice(i, 1)
-      }
-
       ctx.clearRect(0, 0, width, height)
 
       for (let row = 0; row < rows; row++) {
@@ -212,19 +175,6 @@ export class Hero {
           height_value += fine_wave * 0.05
           height_value += (turbulence - 0.5) * 0.36
 
-          for (let i = 0; i < ripples.length; i++) {
-            const ripple = ripples[i]
-            const dx = center_x - ripple.x
-            const dy = center_y - ripple.y
-            const front = Math.sqrt(dx * dx + dy * dy) - ripple.radius
-
-            if (front > ripple_width || front < -ripple_width) continue
-
-            height_value += Math.cos(front * 0.055) *
-              Math.exp(-Math.abs(front) / 70) *
-              ripple.amplitude * 0.42
-          }
-
           const intensity = clamp(height_value)
           const crest = Math.pow(intensity, 1.55)
           const alpha = mix(0.08, 0.72, crest)
@@ -240,12 +190,6 @@ export class Hero {
       }
 
       ctx.globalAlpha = 1
-    }
-
-    const add_ripple = (x, y, strength, time) => {
-      ripples.push({ x, y, time, strength, amplitude: strength, radius: 0 })
-
-      if (ripples.length > ripple_limit) ripples.shift()
     }
 
     const tick = timestamp => {
@@ -269,30 +213,15 @@ export class Hero {
       if (reduced_motion.matches) draw(0)
     }
 
-    const spawn_ripple = event => {
-      if (reduced_motion.matches) return
-
-      const bounds = canvas.parentElement.getBoundingClientRect()
-      add_ripple(
-        event.clientX - bounds.left,
-        event.clientY - bounds.top,
-        tap_strength,
-        performance.now() * 0.001,
-      )
-    }
-
     const update_motion = () => {
       cancelAnimationFrame(animation_frame)
       if (reduced_motion.matches) {
-        ripples.length = 0
-        next_ambient = 0
         draw(0)
       } else {
         animation_frame = requestAnimationFrame(tick)
       }
     }
 
-    container.addEventListener("pointerdown", spawn_ripple, { passive: true })
     reduced_motion.addEventListener("change", update_motion)
 
     const resize_observer = new ResizeObserver(resize_canvas)
@@ -300,7 +229,6 @@ export class Hero {
 
     this.cleanup.push(() => {
       cancelAnimationFrame(animation_frame)
-      container.removeEventListener("pointerdown", spawn_ripple)
       reduced_motion.removeEventListener("change", update_motion)
       resize_observer.disconnect()
     })
