@@ -65,6 +65,10 @@
     background: radial-gradient(125% 125% at 50% 45%, rgba(0, 0, 0, 0) 52%, var(--bg-color1-faded1) 100%);
     opacity: .85;
   }
+
+  .headerlink {
+    display: none;
+  }
 }
 
 .hero-inner {
