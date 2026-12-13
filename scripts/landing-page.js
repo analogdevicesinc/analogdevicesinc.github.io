@@ -6,6 +6,7 @@ import { DOM } from '@shared/scripts/dom.js'
 import { Hero } from './hero.js'
 import { EventBanner } from './event-banner.js'
 import { PortalNavigation } from './portal-navigation.js'
+import { OfflinePage } from './offline-page.js'
 
 class Landing {
   constructor () {
@@ -62,6 +63,7 @@ const LandingPage = () => {
     hero = new Hero(app)
     banner = new EventBanner()
     navigation = new PortalNavigation(app)
+    new OfflinePage(app)
   }
   window.addEventListener('app:hot_reload:doc_unload', () => {
     active = false

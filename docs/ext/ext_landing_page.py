@@ -2,6 +2,8 @@ from docutils.parsers.rst import Directive, directives
 from docutils.parsers.rst.roles import set_classes
 from docutils import nodes
 from urllib.parse import urljoin
+from hashlib import sha256
+from pathlib import Path
 import re
 
 from landing_cards import BASE, load_data, repositories_html, collections_html
@@ -181,6 +183,20 @@ class directive_section(Directive):
 
         return [section]
 
+def build_finished(app, exception):
+    """
+    Generate the service worker collaterals.
+    """
+    if exception or app.builder.format != 'html':
+        return
+    uri = app.builder.get_target_uri('offline')
+    page = Path(app.outdir, uri + 'index.html' if uri.endswith('/') else uri)
+    worker = Path(app.outdir, 'service-worker.js')
+    revision = sha256(page.read_bytes()).hexdigest()[:12]
+    worker.write_text(worker.read_text(encoding='utf-8')
+                      .replace('__OFFLINE__', '/' + uri)
+                      .replace('__REVISION__', revision), encoding='utf-8')
+
 def builder_inited(app):
     app.env.landing_data = {}
     if app.builder.format == 'html':
@@ -203,6 +219,7 @@ def setup(app):
 
     app.connect("builder-inited", builder_inited)
     app.connect("doctree-resolved", strip_view_all_icon, priority=900)
+    app.connect("build-finished", build_finished)
 
     return {
         "parallel_read_safe": True,
