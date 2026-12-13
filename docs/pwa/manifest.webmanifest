@@ -1,0 +1,13 @@
+{
+  "id": "/",
+  "name": "Analog Devices Documentation",
+  "short_name": "ADI Docs",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1668b3",
+  "icons": [
+    { "src": "/_static/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
