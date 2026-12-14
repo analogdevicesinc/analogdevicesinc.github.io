@@ -89,7 +89,7 @@ def repositories_html(repotoc):
     return tabs, ''.join(cards)
 
 
-def placeholder(name):
+def placeholder(name, columns=16, rows=9, classes='placeholder'):
     """Static SVG equivalent of the seeded canvas artwork."""
     state = 2166136261
     for char in name:
@@ -107,12 +107,14 @@ def placeholder(name):
 
     palette = ['#0067B9', '#8E3DC7', '#0E6D95', '#16744D', '#AE4410', '#C81A28']
     color = palette[int(rand() * len(palette))]
-    blobs = [(rand() * 480, rand() * 270, 40 + 70 * rand())
-             for _ in range(3 + int(rand() * 3))]
+    width, height = columns * 30, rows * 30
+    scale = columns * rows / 144
+    blobs = [(rand() * width, rand() * height, 40 + 70 * rand())
+             for _ in range(round((3 + int(rand() * 3)) * scale))]
     rects = []
-    for row in range(9):
+    for row in range(rows):
         y = (row + 0.5) * 30
-        for column in range(16):
+        for column in range(columns):
             x = (column + 0.5) * 30
             field = sum(r * r / ((x - bx)**2 + (y - by)**2 + 1)
                         for bx, by, r in blobs)
@@ -123,7 +125,7 @@ def placeholder(name):
             alpha = clamp((0.08 + 0.42 * value) * (0.5 + 0.8 * rand()), 0.05, 0.6)
             rects.append(f'<rect x="{x-size/2:.2f}" y="{y-size/2:.2f}" '
                          f'width="{size:.2f}" height="{size:.2f}" opacity="{alpha:.3f}"/>')
-    return (f'<svg class="placeholder" aria-hidden="true" viewBox="0 0 480 270" '
+    return (f'<svg class="{classes}" aria-hidden="true" viewBox="0 0 {width} {height}" '
             f'style="--placeholder:{color}" fill="{color}">{"".join(rects)}</svg>')
 
 

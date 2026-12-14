@@ -8,6 +8,49 @@ ADI Open Source
 
    Explore our open source solutions to build with confidence.
 
+.. section:: New releases
+   :class: release-showcase
+   :category: What's new
+
+   .. container:: release-grid
+
+      .. container:: release-card release-featured
+
+         .. rubric:: libiio ``v1.0.0``
+            :class: release-name
+
+         First stable 1.x release, with block-based streaming and a new
+         binary IIOD protocol.
+
+         .. container:: release-links
+
+            :external+libiio:doc:`API migration guide <migration>`
+            :git-libiio:`Release <releases/tag/v1.0.0+>`
+
+      .. container:: release-card
+
+         .. rubric:: ADALM-PLUTO ``v0.40``
+            :class: release-name
+
+         PlutoSDR firmware with Linux 6.12.77 and Buildroot 2026.02.
+
+         .. container:: release-links
+
+            :external+system-level:ref:`Update guide <pluto firmware>`
+            :git-plutosdr-fw:`Release <releases/tag/v0.40+>`
+
+      .. container:: release-card
+
+         .. rubric:: ADALM2000 ``v0.34``
+            :class: release-name
+
+         M2K firmware with Linux 6.12.77 and Buildroot 2026.02.
+
+         .. container:: release-links
+
+            :external+system-level:ref:`Update guide <m2k firmware>`
+            :git-m2k-fw:`Release <releases/tag/v0.34+>`
+
 .. cards:: Repositories
    :class: grid repositories
    :category: Documentation

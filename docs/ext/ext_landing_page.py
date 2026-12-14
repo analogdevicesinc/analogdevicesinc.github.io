@@ -6,7 +6,8 @@ from hashlib import sha256
 from pathlib import Path
 import re
 
-from landing_cards import BASE, load_data, repositories_html, collections_html
+from landing_cards import (BASE, load_data, placeholder, repositories_html,
+                           collections_html)
 
 ARROW = (
     '<svg class="view-all-icon no-background" viewBox="0 0 24 24" width="1.25em" '
@@ -205,8 +206,19 @@ def builder_inited(app):
 
 def strip_view_all_icon(app, doctree, fromdocname):
     for node in doctree.findall(nodes.reference):
+        if node.get('refuri', '').startswith(BASE):
+            node.attributes.pop('target', None)
         if 'view-all' in node['classes'] and 'icon' in node['classes']:
             node['classes'].remove('icon')
+
+
+def release_card_placeholder(app, doctree, fromdocname):
+    for node in doctree.findall(nodes.container):
+        if 'release-card' not in node['classes']:
+            continue
+        svg = placeholder(node.next_node(nodes.rubric).astext().split()[0],
+                          32, 28, 'placeholder no-background')
+        node.insert(0, nodes.raw('', svg, format='html'))
 
 
 def setup(app):
@@ -219,6 +231,7 @@ def setup(app):
 
     app.connect("builder-inited", builder_inited)
     app.connect("doctree-resolved", strip_view_all_icon, priority=900)
+    app.connect("doctree-resolved", release_card_placeholder)
     app.connect("build-finished", build_finished)
 
     return {

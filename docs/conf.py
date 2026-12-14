@@ -29,6 +29,13 @@ source_suffix = '.rst'
 
 landing_repo = True
 
+# -- External docs configuration ----------------------------------------------
+
+interref_repos = [
+    'libiio/v1.0.0',
+    'system-level',
+]
+
 # -- Options for HTML output --------------------------------------------------
 
 html_theme = 'harmonic'
