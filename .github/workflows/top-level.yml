@@ -14,16 +14,16 @@ jobs:
 
     steps:
     - name: Set up Python
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: "3.x"
 
-    - uses: actions/checkout@v4
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
+    - uses: actions/checkout@v7
       with:
         repository: analogdevicesinc/doctools
         path: doctools
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
       with:
         ref: gh-pages-static
         path: published
