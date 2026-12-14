@@ -207,6 +207,8 @@ async function update (pages, key, response, copy) {
   const html = await copy.text()
   if (/<meta name="generator" content="Doxygen/.test(html))
     return pages.delete(key)
+  if (!/<\/html>\s*$/i.test(html))
+    return
   const headers = new Headers(copy.headers)
   headers.delete('content-encoding')
   headers.delete('content-length')
