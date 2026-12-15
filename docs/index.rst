@@ -8,6 +8,10 @@ ADI Open Source
 
    Explore our open source solutions to build with confidence.
 
+.. cards:: Repositories
+   :class: grid repositories
+   :category: Documentation
+
 .. section:: New releases
    :class: release-showcase
    :category: What's new
@@ -50,10 +54,6 @@ ADI Open Source
 
             :external+system-level:ref:`Update guide <m2k firmware>`
             :git-m2k-fw:`Release <releases/tag/v0.34+>`
-
-.. cards:: Repositories
-   :class: grid repositories
-   :category: Documentation
 
 .. section:: Games
    :class: games
